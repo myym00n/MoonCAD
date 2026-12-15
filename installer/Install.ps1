@@ -2,7 +2,7 @@
 param([switch]$Disable)
 
 $ErrorActionPreference = 'Stop'
-$version = '1.2.9'
+$version = '1.2.10'
 $appName = 'FacadePanels'
 $source = Join-Path $PSScriptRoot 'FacadePanels.dll'
 $programFiles = $env:ProgramW6432
