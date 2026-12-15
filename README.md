@@ -14,6 +14,7 @@ MoonCAD is a Windows x64 AutoCAD add-in for **as-built façade drawings and meas
 1. Close AutoCAD and run `MoonCAD-Setup.exe`.
 2. Click **Install / Установить** and approve the Windows administrator prompt. Setup copies the embedded add-in and registers it for AutoCAD 2025.
 3. Open a drawing in AutoCAD. The **MoonCAD** ribbon appears automatically. Enter `FPRIBBON` if you need to open it again.
+4. To choose the language, open **MoonCAD → Tools → Language / Язык** or enter `FPLANGUAGE`. Select **English** or **Русский**, then restart AutoCAD. MoonCAD remembers your choice. Its command names are identical in both languages.
 
 The public preview installer is unsigned. Its release includes a SHA-256 checksum. In PowerShell, `Get-FileHash .\MoonCAD-Setup.exe -Algorithm SHA256` gives the value to compare. For updates, use **MoonCAD → Updates** (`FPUPDATES`). Reopen the installer and choose **Disable / Отключить** to turn off autoload.
 
@@ -28,11 +29,11 @@ The public preview installer is unsigned. Its release includes a SHA-256 checksu
 
 ### First façade drawing
 
-1. Choose **Облако → Подключить облако** on the MoonCAD ribbon and pick your RCP/RCS. Check a known distance before drafting.
-2. Choose **Развёртка → По контуру** (`FPUNFOLD`). Draw or select a 2D footprint, then choose a uniform depth or draw the areas to include.
-3. Open the **Сечения** palette and make a section in the selected area. Use a vertical construction line to transfer width from a top view and a horizontal line to transfer height from a side view.
+1. Choose **Cloud → Attach cloud** on the MoonCAD ribbon and pick your RCP/RCS. Check a known distance before drafting.
+2. Choose **Unfold → From footprint** (`FPUNFOLD`). Draw or select a 2D footprint, then choose a uniform depth or draw the areas to include.
+3. Use **Sections → Section in area** (`FPSECTIONAREA`) to create a section within a selected area. Use a vertical construction line to transfer width from a top view and a horizontal line to transfer height from a side view.
 
-This version has a Russian-language AutoCAD interface. The repository and instructions are bilingual. MoonCAD works with straight-wall cloud projections. Curved footprint segments can appear in the façade map and layout by arc length. Their cloud points do not yet have a cylindrical unfolding. Check the first public build on a copy of your DWG.
+MoonCAD projects clouds for straight walls. Curved footprint segments can appear in the façade map and layout by arc length. Cylindrical point-cloud unfolding is a future feature. Check the first public build on a copy of your DWG.
 
 ## FARO and as-built workflows
 
@@ -40,7 +41,9 @@ If you are looking for a **FARO As-Built for AutoCAD alternative for façade tra
 
 ## Work with me
 
-MoonCAD is in active development. If you work with point clouds and would like to collaborate on AutoCAD tools for surveying and drafting, get in touch by email or on Discord. Direct contact details will be added here. In the meantime, [start a conversation in GitHub Issues](https://github.com/myym00n/MoonCAD/issues/new).
+MoonCAD is in active development. If you work with point clouds and would like to collaborate on AutoCAD tools for surveying and drafting, get in touch. [Email](mailto:gametimtv1567@gmail.com) · [Discord](https://discord.gg/UV3TsjapS)
+
+For bug reports and feature requests, [open a GitHub issue](https://github.com/myym00n/MoonCAD/issues/new).
 
 ## Buy me a coffee
 
