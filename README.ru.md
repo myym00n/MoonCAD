@@ -9,6 +9,7 @@ MoonCAD — плагин для AutoCAD под Windows x64. Он помогае�
 | | |
 | --- | --- |
 | **[↓ Скачать последнюю версию MoonCAD](https://github.com/myym00n/MoonCAD/releases/latest/download/MoonCAD-Setup.exe)** | [Описание релиза и SHA-256](https://github.com/myym00n/MoonCAD/releases/latest) |
+| **[↓ Скачать ZIP для PowerShell без EXE](https://github.com/myym00n/MoonCAD/releases/latest/download/MoonCAD-Install-PowerShell.zip)** | [Исходники установщиков](installer/) |
 | **Требуется** | Полный Autodesk AutoCAD 2025 для Windows x64 |
 
 1. Закрой AutoCAD и запусти `MoonCAD-Setup.exe`.
@@ -17,6 +18,16 @@ MoonCAD — плагин для AutoCAD под Windows x64. Он помогае�
 4. Для смены языка открой **MoonCAD → Панель → Язык / Language** или введи `FPLANGUAGE`. Выбери **Русский** или **English** и перезапусти AutoCAD. MoonCAD запомнит язык. Имена команд одинаковы на обоих языках.
 
 Установщик первой публичной версии без цифровой подписи. Контрольная сумма SHA-256 приложена к релизу. В PowerShell её можно сверить командой `Get-FileHash .\MoonCAD-Setup.exe -Algorithm SHA256`. Для обновления открой **MoonCAD → Обновления** (`FPUPDATES`). Кнопка **Disable / Отключить** в установщике отключает автозагрузку.
+
+### Установка без EXE
+
+В ZIP два файла, `Install.ps1` и `FacadePanels.dll`. В архиве та же скомпилированная DLL, что и в EXE. В репозитории открыты исходники [установщика PowerShell](installer/Install.ps1) и [установщика EXE](installer/MoonCadSetup.cs).
+
+1. Скачай ZIP. Выполни `Get-FileHash .\MoonCAD-Install-PowerShell.zip -Algorithm SHA256` и сравни результат с контрольной суммой ZIP в [описании релиза](https://github.com/myym00n/MoonCAD/releases/latest).
+2. Распакуй оба файла в одну папку и закрой AutoCAD. Открой PowerShell от имени администратора и перейди в эту папку.
+3. Выполни `.\Install.ps1`. Скрипт копирует DLL в папку Autodesk внутри Program Files и регистрирует автозагрузку MoonCAD для AutoCAD 2025 в локальном реестре Windows. Сетевых запросов скрипт не делает.
+
+Чтобы отключить автозагрузку, закрой AutoCAD и выполни `.\Install.ps1 -Disable`. Если политика RemoteSigned блокирует скачанный скрипт, сначала просмотри его и сверь контрольную сумму, затем разблокируй только этот файл. [Инструкция Microsoft по Unblock-File](https://learn.microsoft.com/powershell/module/microsoft.powershell.utility/unblock-file)
 
 ## Что умеет
 

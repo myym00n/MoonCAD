@@ -9,6 +9,7 @@ MoonCAD is a Windows x64 AutoCAD add-in for **as-built façade drawings and meas
 | | |
 | --- | --- |
 | **[↓ Download the latest MoonCAD installer](https://github.com/myym00n/MoonCAD/releases/latest/download/MoonCAD-Setup.exe)** | [Release notes and SHA-256](https://github.com/myym00n/MoonCAD/releases/latest) |
+| **[↓ Download the PowerShell ZIP without an EXE](https://github.com/myym00n/MoonCAD/releases/latest/download/MoonCAD-Install-PowerShell.zip)** | [Installer source code](installer/) |
 | **Requires** | Full Autodesk AutoCAD 2025 for Windows x64 |
 
 1. Close AutoCAD and run `MoonCAD-Setup.exe`.
@@ -17,6 +18,16 @@ MoonCAD is a Windows x64 AutoCAD add-in for **as-built façade drawings and meas
 4. To choose the language, open **MoonCAD → Tools → Language / Язык** or enter `FPLANGUAGE`. Select **English** or **Русский**, then restart AutoCAD. MoonCAD remembers your choice. Its command names are identical in both languages.
 
 The public preview installer is unsigned. Its release includes a SHA-256 checksum. In PowerShell, `Get-FileHash .\MoonCAD-Setup.exe -Algorithm SHA256` gives the value to compare. For updates, use **MoonCAD → Updates** (`FPUPDATES`). Reopen the installer and choose **Disable / Отключить** to turn off autoload.
+
+### Install without an EXE
+
+The ZIP contains `Install.ps1` and `FacadePanels.dll`. The DLL is the same compiled add-in included in the EXE installer. You can inspect the published sources for [the PowerShell installer](installer/Install.ps1) and [the EXE installer](installer/MoonCadSetup.cs). The scope of the published source is the installers.
+
+1. Download the ZIP. Run `Get-FileHash .\MoonCAD-Install-PowerShell.zip -Algorithm SHA256` and compare the result with the ZIP checksum in the [release notes](https://github.com/myym00n/MoonCAD/releases/latest).
+2. Extract both files into one folder and close AutoCAD. Open PowerShell as administrator and change to that folder.
+3. Run `.\Install.ps1`. The script copies the DLL to the Autodesk folder under Program Files and registers MoonCAD autoload for AutoCAD 2025 in the local Windows registry. The script makes no network requests.
+
+Run `.\Install.ps1 -Disable` with AutoCAD closed to remove the autoload registration. If PowerShell blocks the downloaded script under the RemoteSigned policy, review the script and verify the checksum before unblocking that file individually. [Microsoft’s guidance on Unblock-File](https://learn.microsoft.com/powershell/module/microsoft.powershell.utility/unblock-file)
 
 ## What you can do
 
