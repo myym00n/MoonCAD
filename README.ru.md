@@ -4,6 +4,8 @@
 
 MoonCAD — плагин для AutoCAD под Windows x64. Он помогает **делать обмерные чертежи фасадов и планы помещений по облакам точек LiDAR и SLAM**. Работай с RCP или RCS в пространстве модели и обводи полученные виды обычными линиями и полилиниями DWG.
 
+[Сборка из исходников](#сборка-из-исходников) · [Лицензия MIT](LICENSE)
+
 ## Установка
 
 | | |
@@ -29,6 +31,30 @@ MoonCAD — плагин для AutoCAD под Windows x64. Он помогае�
 
 Чтобы отключить автозагрузку, закрой AutoCAD и выполни `.\Install.ps1 -Disable`. Если политика RemoteSigned блокирует скачанный скрипт, сначала просмотри его и сверь контрольную сумму, затем разблокируй только этот файл. [Инструкция Microsoft по Unblock-File](https://learn.microsoft.com/powershell/module/microsoft.powershell.utility/unblock-file)
 
+## Сборка из исходников
+
+В основной ветке `main` лежат [исходники плагина](src/FacadePanels/) версии 1.2.17. Готовые установщики публикуются отдельно в разделе Releases.
+
+1. Нажмите **Fork** на GitHub, если хотите вести свою копию проекта. Затем клонируйте свой форк или скачайте исходники через **Code → Download ZIP**.
+2. Установите [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0) для Windows x64. Для сборки также нужен полный Autodesk AutoCAD 2025 x64. Проект берёт библиотеки из папки установки AutoCAD.
+3. Откройте PowerShell в папке репозитория и выполните команду сборки.
+
+   ```powershell
+   dotnet build .\src\FacadePanels\FacadePanels.csproj -c Release
+   ```
+
+   Если AutoCAD установлен в другую папку, укажите её явно.
+
+   ```powershell
+   dotnet build .\src\FacadePanels\FacadePanels.csproj -c Release '-p:AutoCADDirectory=D:\Autodesk\AutoCAD 2025'
+   ```
+
+4. Файл `FacadePanels.dll` и копия `LICENSE` появятся в `src/FacadePanels/bin/Release/net8.0-windows/`. Откройте чертёж в AutoCAD, загрузите собранную DLL из доверенной папки командой `NETLOAD` и вызовите `FPRIBBON`. Если уже настроена автозагрузка другой версии MoonCAD, отключите её и перезапустите AutoCAD перед загрузкой тестовой сборки.
+
+### Лицензия и авторство
+
+[Лицензия MIT](LICENSE) разрешает делать форки, менять и распространять код, в том числе для коммерческих проектов. При распространении копии или существенной части проекта, включая сборки DLL, сохраняйте файл лицензии с указанием автора **myym00n** и ссылкой на оригинальный репозиторий MoonCAD. Библиотеки Autodesk поставляются отдельно с AutoCAD.
+
 ## Что умеет
 
 | Задача | Возможности |
@@ -52,9 +78,7 @@ MoonCAD — плагин для AutoCAD под Windows x64. Он помогае�
 
 ## Сотрудничество
 
-MoonCAD активно развивается. Если вы работаете с облаками точек и хотите вместе развивать инструменты для обмеров и чертежей в AutoCAD, напишите мне. [Почта](mailto:gametimtv1567@gmail.com) · [Discord](https://discord.gg/UV3TsjapS)
-
-Для сообщений об ошибках и идей по функциям можно [открыть задачу на GitHub](https://github.com/myym00n/MoonCAD/issues/new).
+MoonCAD активно развивается. Для сотрудничества, сообщений об ошибках и предложений по функциям [откройте задачу на GitHub](https://github.com/myym00n/MoonCAD/issues/new).
 
 ## Купить мне кофе
 

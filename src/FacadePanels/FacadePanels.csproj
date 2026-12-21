@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <PlatformTarget>x64</PlatformTarget>
+    <UseWindowsForms>true</UseWindowsForms>
+    <UseWPF>true</UseWPF>
+    <GenerateAssemblyVersionAttribute>false</GenerateAssemblyVersionAttribute>
+    <GenerateAssemblyFileVersionAttribute>false</GenerateAssemblyFileVersionAttribute>
+    <GenerateTargetFrameworkAttribute>false</GenerateTargetFrameworkAttribute>
+    <Authors>myym00n</Authors>
+    <Product>MoonCAD</Product>
+    <Copyright>Copyright (c) 2026 myym00n (https://github.com/myym00n/MoonCAD)</Copyright>
+    <AutoCADDirectory Condition="'$(AutoCADDirectory)' == '' and '$(ProgramW6432)' != ''">$(ProgramW6432)\Autodesk\AutoCAD 2025</AutoCADDirectory>
+    <AutoCADDirectory Condition="'$(AutoCADDirectory)' == ''">$(ProgramFiles)\Autodesk\AutoCAD 2025</AutoCADDirectory>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <AutoCADAssembly Include="AcCoreMgd;AcDbMgd;AcMgd;AdUiMgd;AcWindows;AdWindows" />
+    <Reference Include="@(AutoCADAssembly->'$(AutoCADDirectory)\%(Identity).dll')" Private="false" />
+    <None Include="..\..\LICENSE" Link="LICENSE" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <Target Name="CheckAutoCADReferences" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="!Exists('$(AutoCADDirectory)\%(AutoCADAssembly.Identity).dll')"
+           Text="Missing %(AutoCADAssembly.Identity).dll in '$(AutoCADDirectory)'. Set AutoCADDirectory to your AutoCAD 2025 installation folder." />
+  </Target>
+</Project>

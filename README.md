@@ -4,6 +4,8 @@
 
 MoonCAD is a Windows x64 AutoCAD add-in for **as-built façade drawings and measured floor plans from LiDAR and SLAM point clouds**. Work from RCP or RCS scans in model space and trace the resulting views as ordinary DWG geometry.
 
+[Build from source](#build-from-source) · [MIT License](LICENSE)
+
 ## Install
 
 | | |
@@ -21,13 +23,37 @@ The public preview installer is unsigned. Its release includes a SHA-256 checksu
 
 ### Install without an EXE
 
-The ZIP contains `Install.ps1` and `FacadePanels.dll`. The DLL is the same compiled add-in included in the EXE installer. You can inspect the published sources for [the PowerShell installer](installer/Install.ps1) and [the EXE installer](installer/MoonCadSetup.cs). The scope of the published source is the installers.
+The ZIP contains `Install.ps1` and `FacadePanels.dll`. The DLL is the same compiled add-in included in the EXE installer. See the [PowerShell installer](installer/Install.ps1) and [EXE installer](installer/MoonCadSetup.cs) sources.
 
 1. Download the ZIP. Run `Get-FileHash .\MoonCAD-Install-PowerShell.zip -Algorithm SHA256` and compare the result with the ZIP checksum in the [release notes](https://github.com/myym00n/MoonCAD/releases/latest).
 2. Extract both files into one folder and close AutoCAD. Open PowerShell as administrator and change to that folder.
 3. Run `.\Install.ps1`. The script copies the DLL to the Autodesk folder under Program Files and registers MoonCAD autoload for AutoCAD 2025 in the local Windows registry. The script makes no network requests.
 
 Run `.\Install.ps1 -Disable` with AutoCAD closed to remove the autoload registration. If PowerShell blocks the downloaded script under the RemoteSigned policy, review the script and verify the checksum before unblocking that file individually. [Microsoft’s guidance on Unblock-File](https://learn.microsoft.com/powershell/module/microsoft.powershell.utility/unblock-file)
+
+## Build from source
+
+The [plug-in source](src/FacadePanels/) on `main` is the development version 1.2.17. The Releases page contains separately packaged builds.
+
+1. Click **Fork** on GitHub if you want to maintain your own copy. Clone your fork or download the source using **Code → Download ZIP**.
+2. Install the [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0) for Windows x64 and have a full installation of Autodesk AutoCAD 2025 x64. The project references the managed libraries from that installation.
+3. Open PowerShell in the repository folder and run:
+
+   ```powershell
+   dotnet build .\src\FacadePanels\FacadePanels.csproj -c Release
+   ```
+
+   If AutoCAD is installed in a custom location, pass its folder:
+
+   ```powershell
+   dotnet build .\src\FacadePanels\FacadePanels.csproj -c Release '-p:AutoCADDirectory=D:\Autodesk\AutoCAD 2025'
+   ```
+
+4. The build writes `FacadePanels.dll` and a copy of `LICENSE` to `src/FacadePanels/bin/Release/net8.0-windows/`. In AutoCAD, open a drawing and use `NETLOAD` to select the built DLL from a trusted location, then run `FPRIBBON`. If another MoonCAD version loads automatically, disable its autoload and restart AutoCAD before loading the test build.
+
+### License and credit
+
+The [MIT License](LICENSE) permits forks, modification, redistribution and commercial use. Keep the license and its copyright notice with every distributed copy or substantial portion, including binary redistributions. The notice credits **myym00n** and links to the original MoonCAD repository. Autodesk libraries are separate dependencies and are supplied by your Autodesk installation.
 
 ## What you can do
 
@@ -52,9 +78,7 @@ If you are looking for a **FARO As-Built for AutoCAD alternative for façade tra
 
 ## Work with me
 
-MoonCAD is in active development. If you work with point clouds and would like to collaborate on AutoCAD tools for surveying and drafting, get in touch. [Email](mailto:gametimtv1567@gmail.com) · [Discord](https://discord.gg/UV3TsjapS)
-
-For bug reports and feature requests, [open a GitHub issue](https://github.com/myym00n/MoonCAD/issues/new).
+MoonCAD is in active development. To collaborate on the project, report a bug or suggest a feature, [open a GitHub issue](https://github.com/myym00n/MoonCAD/issues/new).
 
 ## Buy me a coffee
 
