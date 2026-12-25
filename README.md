@@ -1,4 +1,4 @@
-# MoonCAD for AutoCAD 2025
+# MoonCAD for AutoCAD
 
 [English](README.md) · [Русский](README.ru.md)
 
@@ -6,7 +6,7 @@ MoonCAD is a Windows x64 AutoCAD add-in for **as-built façade drawings and meas
 
 [Build from source](#build-from-source) · [MIT License](LICENSE)
 
-## Install
+## Install on AutoCAD 2025
 
 | | |
 | --- | --- |
@@ -31,25 +31,38 @@ The ZIP contains `Install.ps1` and `FacadePanels.dll`. The DLL is the same compi
 
 Run `.\Install.ps1 -Disable` with AutoCAD closed to remove the autoload registration. If PowerShell blocks the downloaded script under the RemoteSigned policy, review the script and verify the checksum before unblocking that file individually. [Microsoft’s guidance on Unblock-File](https://learn.microsoft.com/powershell/module/microsoft.powershell.utility/unblock-file)
 
+### Preview builds for AutoCAD 2020–2024
+
+Download the ZIP for your AutoCAD version from [MoonCAD 1.2.18 Preview](https://github.com/myym00n/MoonCAD/releases/tag/v1.2.18-preview). Open a drawing in full AutoCAD for Windows x64, run `NETLOAD`, and select the extracted `FacadePanels.dll` from a trusted folder. Run `FPRIBBON` to show the MoonCAD tab. Preview ZIPs use manual loading in each session. The installers above are for AutoCAD 2025.
+
 ## Build from source
 
-The [plug-in source](src/FacadePanels/) on `main` is the development version 1.2.17. The Releases page contains separately packaged builds.
+The [plug-in source](src/FacadePanels/) builds version 1.2.18. Select the Autodesk SDK or installation libraries that match the build target.
+
+| AutoCAD | `AutoCADYear` | Target framework | Build output under `src/FacadePanels/bin/Release/` |
+| --- | --- | --- | --- |
+| 2020 | 2020 | .NET Framework 4.7 | `AutoCAD2020/net47/` |
+| 2021 | 2021 | .NET Framework 4.8 | `AutoCAD2021/net48/` |
+| 2022–2024 | 2022 | .NET Framework 4.8 | `AutoCAD2022/net48/` |
+| 2025 | 2025 (default) | .NET 8 | `net8.0-windows/` |
+
+Autodesk lists the 2022 managed SDK as compatible with AutoCAD 2023 and 2024. The legacy builds are compiled against the corresponding SDKs. Runtime testing in those AutoCAD versions is pending. [Autodesk compatibility table](https://help.autodesk.com/cloudhelp/2024/ENU/AutoCAD-Customization/files/GUID-A6C680F2-DE2E-418A-A182-E4884073338A.htm)
 
 1. Click **Fork** on GitHub if you want to maintain your own copy. Clone your fork or download the source using **Code → Download ZIP**.
-2. Install the [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0) for Windows x64 and have a full installation of Autodesk AutoCAD 2025 x64. The project references the managed libraries from that installation.
-3. Open PowerShell in the repository folder and run:
+2. Install the [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0) for Windows x64. Use the AutoCAD installation folder or the `inc` folder of the matching [ObjectARX SDK](https://aps.autodesk.com/developer/overview/objectarx-autocad-sdk). Legacy builds restore the Microsoft .NET Framework reference assemblies from NuGet.
+3. Open PowerShell in the repository folder and select your build target.
 
    ```powershell
    dotnet build .\src\FacadePanels\FacadePanels.csproj -c Release
    ```
 
-   If AutoCAD is installed in a custom location, pass its folder:
+   For example, build for AutoCAD 2022 from a local ObjectARX SDK folder.
 
    ```powershell
-   dotnet build .\src\FacadePanels\FacadePanels.csproj -c Release '-p:AutoCADDirectory=D:\Autodesk\AutoCAD 2025'
+   dotnet build .\src\FacadePanels\FacadePanels.csproj -c Release -p:AutoCADYear=2022 '-p:AutoCADDirectory=D:\ObjectARX2022\inc'
    ```
 
-4. The build writes `FacadePanels.dll` and a copy of `LICENSE` to `src/FacadePanels/bin/Release/net8.0-windows/`. In AutoCAD, open a drawing and use `NETLOAD` to select the built DLL from a trusted location, then run `FPRIBBON`. If another MoonCAD version loads automatically, disable its autoload and restart AutoCAD before loading the test build.
+4. The output folder in the table contains `FacadePanels.dll` and a copy of `LICENSE`. In AutoCAD, open a drawing and use `NETLOAD` to select the built DLL from a trusted location, then run `FPRIBBON`. If another MoonCAD version loads automatically, disable its autoload and restart AutoCAD before loading the test build.
 
 ### License and credit
 

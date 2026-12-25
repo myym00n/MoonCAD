@@ -138,7 +138,7 @@ namespace FacadePanels
                 for (int pass = 0; pass < 2; pass++)
                 {
                     labels.Clear();
-                    foreach (var face in faces.OrderBy(f => f.Points[0].GetDistanceTo(f.Points[^1])))
+                    foreach (var face in faces.OrderBy(f => f.Points[0].GetDistanceTo(f.Points[f.Points.Length - 1])))
                         if (!PlaceLabel(face, pass == 0)) break;
                     if (labels.Count == faces.Count) break;
                 }

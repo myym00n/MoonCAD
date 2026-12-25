@@ -54,7 +54,7 @@ namespace FacadePanels
         public void RemoveLast()
         {
             if (rings.Count == 0) return;
-            preview.GetObject(rings[^1], OpenMode.ForWrite).Erase();
+            preview.GetObject(rings[rings.Count - 1], OpenMode.ForWrite).Erase();
             rings.RemoveAt(rings.Count - 1);
             Refresh();
         }

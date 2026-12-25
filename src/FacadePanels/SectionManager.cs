@@ -149,7 +149,7 @@ namespace FacadePanels
                 "Center" => cut with { Center = value.Value },
                 _ => cut with { Thickness = value.Value }
             };
-            if (!double.IsFinite(edited.Center))
+            if (!IsFiniteNumber(edited.Center))
             {
                 editor.WriteMessage(Ui.Text("\nПоложение центра выходит за допустимые числовые пределы.", "\nThe center position is outside the allowed numeric range."));
                 return;
@@ -231,7 +231,7 @@ namespace FacadePanels
         {
             double low = center - thickness / 2;
             double high = center + thickness / 2;
-            if (!double.IsFinite(low) || !double.IsFinite(high) || thickness < 1e-8)
+            if (!IsFiniteNumber(low) || !IsFiniteNumber(high) || thickness < 1e-8)
             {
                 editor.WriteMessage(Ui.Text("\nУкажи допустимые координаты и положительную толщину сечения.", "\nEnter valid coordinates and a positive section thickness."));
                 return null;
@@ -282,7 +282,7 @@ namespace FacadePanels
                                 (CutSide)(short)values[2].Value, (double)values[3].Value, (double)values[4].Value,
                                 (double)values[5].Value, area, values.Length >= 18 ? CutPoint(values, 12) : default,
                                 values.Length >= 18 ? CutPoint(values, 15) - Point3d.Origin : default,
-                                values[^1].Value is ObjectId id ? id : ObjectId.Null));
+                                values[values.Length - 1].Value is ObjectId id ? id : ObjectId.Null));
                         }
             }
             return cuts.OrderBy(item => item.Name, StringComparer.CurrentCultureIgnoreCase).ToList();
@@ -315,8 +315,8 @@ namespace FacadePanels
             var active = ActiveSavedCut(db);
             using var tr = db.TransactionManager.StartOpenCloseTransaction();
             var root = (DBDictionary)tr.GetObject(db.NamedObjectsDictionaryId, OpenMode.ForRead);
-            var views = ReadWorkingViews(tr, root).Where(view => IsUnfoldVisible(tr, view.Preview))
-                .Select(view => view.Key).ToHashSet(StringComparer.OrdinalIgnoreCase);
+            var views = new HashSet<string>(ReadWorkingViews(tr, root)
+                .Where(view => IsUnfoldVisible(tr, view.Preview)).Select(view => view.Key), StringComparer.OrdinalIgnoreCase);
             return cuts.Find(cut => cut.Side == CutSide.Level && cut.Key == active && Exists(cut.Cloud)) ??
                 cuts.LastOrDefault(cut => cut.Side == CutSide.Level && views.Contains(cut.Key) && Exists(cut.Cloud));
         }

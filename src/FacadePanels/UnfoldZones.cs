@@ -121,7 +121,7 @@ namespace FacadePanels
                     { AllowNone = points.Count > 0 };
                 if (points.Count > 0)
                 {
-                    options.BasePoint = points[^1];
+                    options.BasePoint = points[points.Count - 1];
                     options.UseBasePoint = true;
                     AddUndoPointKeyword(options, points.Count);
                     if (points.Count >= 3) AddRussianKeyword(options.Keywords, "Close", "Замкнуть");
@@ -146,8 +146,8 @@ namespace FacadePanels
                 if (points.Count > 0)
                 {
                     if (points.Count >= 3 && NearUnfoldStart(editor, frame, point, points[0])) break;
-                    if (PlanDistance(point, points[^1]) < 1e-8) continue;
-                    draft.Add(new Line(points[^1].TransformBy(frame), point.TransformBy(frame)) { ColorIndex = 4 });
+                    if (PlanDistance(point, points[points.Count - 1]) < 1e-8) continue;
+                    draft.Add(new Line(points[points.Count - 1].TransformBy(frame), point.TransformBy(frame)) { ColorIndex = 4 });
                 }
                 points.Add(point);
                 markers.Add(editor, next.Value, points.Count == 1);

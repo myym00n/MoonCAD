@@ -40,7 +40,7 @@ namespace FacadePanels
             using var data = xrecord.Data;
             if (data?.AsArray() is not TypedValue[] { Length: 2 } values ||
                 values[0].Value is not int denominator || denominator <= 0 ||
-                values[1].Value is not double units || !double.IsFinite(units) || units <= 0) return null;
+                values[1].Value is not double units || !IsFiniteNumber(units) || units <= 0) return null;
             return new DraftScale(denominator, units);
         }
 
@@ -134,7 +134,7 @@ namespace FacadePanels
                 if (input.Status == PromptStatus.None) break;
                 if (input.Status != PromptStatus.OK) return;
                 var point = DraftPoint(input.Value);
-                if (points.Count > 0 && point.DistanceTo(points[^1]) < 1e-8) continue;
+                if (points.Count > 0 && point.DistanceTo(points[points.Count - 1]) < 1e-8) continue;
                 points.Add(point);
                 markers.Add(editor, point, points.Count == 1);
                 if (kind == "Aligned" && points.Count == 2) break;

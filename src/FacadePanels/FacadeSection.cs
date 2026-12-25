@@ -138,7 +138,7 @@ namespace FacadePanels
             }
             var chosen = editor.GetKeywords(direction);
             if (chosen.Status != PromptStatus.OK && chosen.Status != PromptStatus.None) return null;
-            var side = Enum.Parse<CutSide>(KeywordName(chosen, direction.Keywords.Default));
+            var side = (CutSide)Enum.Parse(typeof(CutSide), KeywordName(chosen, direction.Keywords.Default));
             var placement = PickAlignedSectionPlacement(doc, source, bounds, side, bandStart, bandEnd);
             return placement.HasValue ? (side, placement.Value.Front, placement.Value.Shift) : null;
         }

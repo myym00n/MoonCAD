@@ -102,7 +102,7 @@ namespace FacadePanels
 
         private static bool TrySectionNumber(string input, out double result) =>
             double.TryParse(input.Trim().Replace(',', '.'), NumberStyles.Float, CultureInfo.InvariantCulture, out result)
-            && double.IsFinite(result);
+            && IsFiniteNumber(result);
 
         private static bool DisplayInteriorSlice(Document doc, ObjectId sourceId, SliceRange area, double low, double high, string key, bool keepView)
         {

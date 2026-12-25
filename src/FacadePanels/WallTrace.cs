@@ -45,7 +45,7 @@ namespace FacadePanels
                     {
                         if (samples.Count == 0)
                         {
-                            samples.AddRange(completed[^1]);
+                            samples.AddRange(completed[completed.Count - 1]);
                             completed.RemoveAt(completed.Count - 1);
                         }
                         samples.RemoveAt(samples.Count - 1);

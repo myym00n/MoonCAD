@@ -20,7 +20,11 @@ namespace FacadePanels
             public bool IsFragment => Key.StartsWith("F", StringComparison.Ordinal);
             public bool TargetWasVisible => (short)State[2].Value != 0;
             public IEnumerable<ObjectId> Guides => State.Skip(7).Select(value => (ObjectId)value.Value);
-            public override string ToString() => Ui.Text($"Фрагмент {Key[1..].TrimStart('0')}", $"Fragment {Key[1..].TrimStart('0')}");
+            public override string ToString()
+            {
+                string number = Key.Substring(1).TrimStart('0');
+                return Ui.Text($"Фрагмент {number}", $"Fragment {number}");
+            }
         }
 
         private static DBDictionary WorkingDictionary(Transaction tr, DBDictionary root, bool create = false)
@@ -127,7 +131,7 @@ namespace FacadePanels
 
         private static void EraseWorkingObjects(Transaction tr, WorkingView view)
         {
-            foreach (var id in view.Guides.Prepend(view.Preview))
+            foreach (var id in new[] { view.Preview }.Concat(view.Guides))
                 if (Exists(id)) tr.GetObject(id, OpenMode.ForWrite, false, true).Erase();
         }
 

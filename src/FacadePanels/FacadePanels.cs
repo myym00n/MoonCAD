@@ -15,14 +15,17 @@ using Transparency = Autodesk.AutoCAD.Colors.Transparency;
 using Font = System.Drawing.Font;
 
 [assembly: CommandClass(typeof(FacadePanels.Commands))]
-[assembly: System.Reflection.AssemblyVersion("1.2.17.0")]
-[assembly: System.Reflection.AssemblyFileVersion("1.2.17.0")]
+[assembly: System.Reflection.AssemblyVersion("1.2.18.0")]
+[assembly: System.Reflection.AssemblyFileVersion("1.2.18.0")]
+#if !NETFRAMEWORK && !NET8_0_OR_GREATER
 [assembly: System.Runtime.Versioning.TargetFramework(".NETCoreApp,Version=v8.0")]
+#endif
 
 namespace FacadePanels
 {
     public partial class Commands
     {
+        private static bool IsFiniteNumber(double value) => !double.IsNaN(value) && !double.IsInfinity(value);
         private const string FrontLayer = "FP-Фасад";
         private const string TopLayer = "FP-Сверху";
         private const string SideLayer = "FP-Сбоку";
@@ -52,7 +55,7 @@ namespace FacadePanels
             if (string.IsNullOrEmpty(result.StringResult)) return defaultName;
             string value = result.StringResult;
             return value.EndsWith(EnglishKeywordSuffix, StringComparison.Ordinal)
-                ? value[..^EnglishKeywordSuffix.Length] : value;
+                ? value.Substring(0, value.Length - EnglishKeywordSuffix.Length) : value;
         }
 
         private static void RefreshSectionList(Database db, bool preferActive = true)
@@ -190,9 +193,9 @@ namespace FacadePanels
             var page = new PalettePage();
             int pointSize = Convert.ToInt32(Acad.GetSystemVariable("POINTCLOUDPOINTSIZE"));
             int detail = Convert.ToInt32(Acad.GetSystemVariable("POINTCLOUDLOD"));
-            page.NumericAction(Ui.Text("Размер точек", "Point size"), Ui.Text("пкс", "px"), 1, 10, Math.Clamp(pointSize, 1, 10), "FPPOSIZE", "•",
+            page.NumericAction(Ui.Text("Размер точек", "Point size"), Ui.Text("пкс", "px"), 1, 10, Math.Max(1, Math.Min(10, pointSize)), "FPPOSIZE", "•",
                 Ui.Text("Меняет размер каждой видимой точки на экране в пикселях. Увеличь значение, если точки на экране слишком мелкие.", "Change the on-screen point size in pixels. Increase it if the points look too small."));
-            page.NumericAction(Ui.Text("Детализация", "Level of detail"), "", 1, 10, Math.Clamp(detail, 1, 10), "FPLOD", "⠿",
+            page.NumericAction(Ui.Text("Детализация", "Level of detail"), "", 1, 10, Math.Max(1, Math.Min(10, detail)), "FPLOD", "⠿",
                 Ui.Text("Меняет объём точек, отображаемых AutoCAD. На большом облаке снизь значение, если вид тормозит при приближении.", "Change how many points AutoCAD displays. Reduce it if zooming through a large cloud is slow."));
             page.NumericAction(Ui.Text("Прозрачность", "Transparency"), "%", 0, 90, 30, "FPALPHA", "◩",
                 Ui.Text("Делает выбранное облако полупрозрачным, чтобы линии и размеры легче читались. Ноль возвращает непрозрачный вид.", "Make the selected cloud translucent so lines and dimensions are easier to read. Set 0 for full opacity."));

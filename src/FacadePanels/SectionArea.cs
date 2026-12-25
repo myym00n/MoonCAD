@@ -50,7 +50,7 @@ namespace FacadePanels
                     options.Keywords.Default = "Level";
                     var answer = editor.GetKeywords(options);
                     if (answer.Status != PromptStatus.OK && answer.Status != PromptStatus.None) return;
-                    mode = Enum.Parse<SectionMode>(KeywordName(answer, "Level"));
+                    mode = (SectionMode)Enum.Parse(typeof(SectionMode), KeywordName(answer, "Level"));
                 }
                 applied = mode switch
                 {
@@ -197,7 +197,7 @@ namespace FacadePanels
             direction.Keywords.Default = "Line";
             var chosen = editor.GetKeywords(direction);
             if (chosen.Status != PromptStatus.OK && chosen.Status != PromptStatus.None) return false;
-            var side = Enum.Parse<CutSide>(KeywordName(chosen, "Line"));
+            var side = (CutSide)Enum.Parse(typeof(CutSide), KeywordName(chosen, "Line"));
             double suggested = Math.Max((area.MaxPoint - area.MinPoint).Length * 0.02, 1e-6);
             var thickness = PromptSliceNumber(editor, Ui.Text("\nПолная толщина сечения в единицах DWG: ", "\nFull section thickness in drawing units: "), suggested, true);
             if (!thickness.HasValue) return false;

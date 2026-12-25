@@ -1,17 +1,26 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net8.0-windows</TargetFramework>
+    <AutoCADYear Condition="'$(AutoCADYear)' == ''">2025</AutoCADYear>
+    <TargetFramework Condition="'$(AutoCADYear)' == '2020'">net47</TargetFramework>
+    <TargetFramework Condition="'$(AutoCADYear)' == '2021' or '$(AutoCADYear)' == '2022'">net48</TargetFramework>
+    <TargetFramework Condition="'$(TargetFramework)' == ''">net8.0-windows</TargetFramework>
+    <LangVersion>12.0</LangVersion>
+    <PathMap>$(MSBuildProjectDirectory)=/_/src/FacadePanels</PathMap>
     <PlatformTarget>x64</PlatformTarget>
     <UseWindowsForms>true</UseWindowsForms>
     <UseWPF>true</UseWPF>
     <GenerateAssemblyVersionAttribute>false</GenerateAssemblyVersionAttribute>
     <GenerateAssemblyFileVersionAttribute>false</GenerateAssemblyFileVersionAttribute>
-    <GenerateTargetFrameworkAttribute>false</GenerateTargetFrameworkAttribute>
     <Authors>myym00n</Authors>
     <Product>MoonCAD</Product>
     <Copyright>Copyright (c) 2026 myym00n (https://github.com/myym00n/MoonCAD)</Copyright>
-    <AutoCADDirectory Condition="'$(AutoCADDirectory)' == '' and '$(ProgramW6432)' != ''">$(ProgramW6432)\Autodesk\AutoCAD 2025</AutoCADDirectory>
-    <AutoCADDirectory Condition="'$(AutoCADDirectory)' == ''">$(ProgramFiles)\Autodesk\AutoCAD 2025</AutoCADDirectory>
+    <AutoCADDirectory Condition="'$(AutoCADDirectory)' == '' and '$(ProgramW6432)' != ''">$(ProgramW6432)\Autodesk\AutoCAD $(AutoCADYear)</AutoCADDirectory>
+    <AutoCADDirectory Condition="'$(AutoCADDirectory)' == ''">$(ProgramFiles)\Autodesk\AutoCAD $(AutoCADYear)</AutoCADDirectory>
+    <AutomaticallyUseReferenceAssemblyPackages>false</AutomaticallyUseReferenceAssemblyPackages>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(AutoCADYear)' != '2025'">
+    <OutputPath>bin\$(Configuration)\AutoCAD$(AutoCADYear)\</OutputPath>
+    <IntermediateOutputPath>obj\$(Configuration)\AutoCAD$(AutoCADYear)\</IntermediateOutputPath>
   </PropertyGroup>
 
   <ItemGroup>
@@ -19,9 +28,22 @@
     <Reference Include="@(AutoCADAssembly->'$(AutoCADDirectory)\%(Identity).dll')" Private="false" />
     <None Include="..\..\LICENSE" Link="LICENSE" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
+  <ItemGroup>
+    <PackageReference Condition="'$(TargetFramework)' == 'net47'"
+                      Include="Microsoft.NETFramework.ReferenceAssemblies.net47" Version="1.0.3" PrivateAssets="all" />
+    <PackageReference Condition="'$(TargetFramework)' == 'net48'"
+                      Include="Microsoft.NETFramework.ReferenceAssemblies.net48" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+
+  <Target Name="CheckAutoCADYear" BeforeTargets="PrepareForBuild">
+    <Error Condition="('$(AutoCADYear)' != '2020' or '$(TargetFramework)' != 'net47') and
+                      (('$(AutoCADYear)' != '2021' and '$(AutoCADYear)' != '2022') or '$(TargetFramework)' != 'net48') and
+                      ('$(AutoCADYear)' != '2025' or '$(TargetFramework)' != 'net8.0-windows')"
+           Text="Use AutoCADYear=2020 (net47), 2021 or 2022 (net48), or 2025 (net8.0-windows)." />
+  </Target>
 
   <Target Name="CheckAutoCADReferences" BeforeTargets="ResolveAssemblyReferences">
     <Error Condition="!Exists('$(AutoCADDirectory)\%(AutoCADAssembly.Identity).dll')"
-           Text="Missing %(AutoCADAssembly.Identity).dll in '$(AutoCADDirectory)'. Set AutoCADDirectory to your AutoCAD 2025 installation folder." />
+           Text="Missing %(AutoCADAssembly.Identity).dll in '$(AutoCADDirectory)'. Set AutoCADDirectory to the AutoCAD $(AutoCADYear) installation or ObjectARX reference folder." />
   </Target>
 </Project>

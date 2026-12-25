@@ -134,7 +134,7 @@ namespace FacadePanels
 
             public void RemoveLast()
             {
-                var (geometry, shown) = graphics[^1];
+                var (geometry, shown) = graphics[graphics.Count - 1];
                 graphics.RemoveAt(graphics.Count - 1);
                 using (geometry)
                     if (shown) manager.EraseTransient(geometry, viewports);

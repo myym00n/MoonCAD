@@ -138,7 +138,7 @@ namespace FacadePanels
             var record = (Xrecord)tr.GetObject(stored.GetAt(DraftZeroKey), OpenMode.ForRead);
             using var data = record.Data;
             if (data?.AsArray() is not TypedValue[] { Length: >= 3 } values || values[0].Value is not Point3d point ||
-                values[1].Value is not Point3d shelf || values[2].Value is not double width || !double.IsFinite(width) || width <= 0)
+                values[1].Value is not Point3d shelf || values[2].Value is not double width || !IsFiniteNumber(width) || width <= 0)
                 return null;
             return new DraftZero(point, shelf, width, values.Skip(3).Select(value => value.Value).OfType<ObjectId>().ToArray());
         }

@@ -1,5 +1,5 @@
 using System;
-using System.IO;
+using System.Diagnostics;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
@@ -19,7 +19,8 @@ namespace FacadePanels
 
         public void Initialize()
         {
-            desktop = string.Equals(Path.GetFileName(Environment.ProcessPath), "acad.exe", StringComparison.OrdinalIgnoreCase);
+            using var process = Process.GetCurrentProcess();
+            desktop = string.Equals(process.ProcessName, "acad", StringComparison.OrdinalIgnoreCase);
             Commands.WatchUnfoldDrawings(true);
             if (desktop) Acad.Idle += InitializeWhenIdle;
         }
@@ -231,11 +232,13 @@ namespace FacadePanels
             tab.Panels.Add(MakeRibbonPanel(Ui.Text("Панель", "Tools"), "Tools",
                 new(Ui.Text("Боковая\nпалитра", "Side\npalette"), "FPPALTOGGLE", Ui.Text("Покажи или скрой боковую палитру. Повторное открытие возвращает последнюю выбранную вкладку.", "Toggle the side palette. Reopening returns to the last selected tab."), dock),
                 new(Ui.Text("Язык / Language", "Language / Язык"), "FPLANGUAGE", Ui.Text("Выбери русский или английский для MoonCAD. Настройка вступит в силу после перезапуска AutoCAD.", "Choose English or Russian for MoonCAD. The setting takes effect after restarting AutoCAD."), balance),
-                new(Ui.Text("О MoonCAD", "About MoonCAD"), null, Ui.Text("Репозиторий, обновления и удаление MoonCAD.", "Repository, updates, and MoonCAD removal."), list, new RibbonTool[]
+                new(Ui.Text("О MoonCAD", "About MoonCAD"), null, Ui.Text("Репозиторий и обновления MoonCAD.", "MoonCAD repository and updates."), list, new RibbonTool[]
                 {
                     new("GitHub", "FPGITHUB", Ui.Text("Открой репозиторий MoonCAD в браузере.", "Open the MoonCAD repository in your browser."), orbit),
                     new(Ui.Text("Обновления", "Updates"), "FPUPDATES", Ui.Text("Открой последнюю версию MoonCAD на GitHub.", "Open the latest MoonCAD release on GitHub."), arrow),
+#if !NETFRAMEWORK
                     new(Ui.Text("Удалить MoonCAD", "Uninstall MoonCAD"), "FPUNINSTALL", Ui.Text("Удали установленный MoonCAD и его автозагрузку после закрытия AutoCAD. Чертежи и облака сохранятся.", "Remove the installed MoonCAD and its autoload entries after AutoCAD exits. Drawings and point clouds are kept."), trim, Accent: editAccent)
+#endif
                 })));
             return tab;
         }

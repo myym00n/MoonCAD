@@ -212,7 +212,7 @@ namespace FacadePanels
                 double start = i == 0 ? layout.Left : previousExtent + (spaced ? spacing + face.Start - bounds.MinPoint.X : 0);
                 right = start + face.Length;
                 previousExtent = spaced ? start + bounds.MaxPoint.X - face.Start : right;
-                if (!double.IsFinite(previousExtent)) throw new InvalidOperationException(Ui.Text("Слишком большой зазор для этой развёртки.", "The gap is too large for this unfolding."));
+                if (!IsFiniteNumber(previousExtent)) throw new InvalidOperationException(Ui.Text("Слишком большой зазор для этой развёртки.", "The gap is too large for this unfolding."));
                 var delta = new Vector3d(start - face.Start, 0, 0);
                 var offset = Matrix3d.Displacement(delta);
                 bool last = i == layout.Faces.Count - 1;

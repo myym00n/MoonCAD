@@ -42,7 +42,7 @@ namespace FacadePanels
                 }
                 if (picked.Status != PromptStatus.OK) return;
                 var point = To2d(picked.Value);
-                if (second && point.GetDistanceTo(picks[^1]) < 1e-8)
+                if (second && point.GetDistanceTo(picks[picks.Count - 1]) < 1e-8)
                 {
                     editor.WriteMessage(Ui.Text("\nПоставь вторую точку дальше вдоль этой стены.", "\nPlace the second point farther along this wall."));
                     continue;

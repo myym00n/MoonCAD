@@ -1,4 +1,4 @@
-# MoonCAD для AutoCAD 2025
+# MoonCAD для AutoCAD
 
 [English](README.md) · [Русский](README.ru.md)
 
@@ -6,7 +6,7 @@ MoonCAD — плагин для AutoCAD под Windows x64. Он помогае�
 
 [Сборка из исходников](#сборка-из-исходников) · [Лицензия MIT](LICENSE)
 
-## Установка
+## Установка в AutoCAD 2025
 
 | | |
 | --- | --- |
@@ -31,25 +31,38 @@ MoonCAD — плагин для AutoCAD под Windows x64. Он помогае�
 
 Чтобы отключить автозагрузку, закрой AutoCAD и выполни `.\Install.ps1 -Disable`. Если политика RemoteSigned блокирует скачанный скрипт, сначала просмотри его и сверь контрольную сумму, затем разблокируй только этот файл. [Инструкция Microsoft по Unblock-File](https://learn.microsoft.com/powershell/module/microsoft.powershell.utility/unblock-file)
 
+### Тестовые сборки для AutoCAD 2020–2024
+
+Скачайте ZIP для своей версии AutoCAD со страницы [MoonCAD 1.2.18 Preview](https://github.com/myym00n/MoonCAD/releases/tag/v1.2.18-preview). Откройте чертёж в полном AutoCAD для Windows x64, запустите `NETLOAD` и укажите распакованный `FacadePanels.dll` из доверенной папки. Команда `FPRIBBON` открывает вкладку MoonCAD. Тестовые сборки загружаются вручную в каждом сеансе. Установщики выше предназначены для AutoCAD 2025.
+
 ## Сборка из исходников
 
-В основной ветке `main` лежат [исходники плагина](src/FacadePanels/) версии 1.2.17. Готовые установщики публикуются отдельно в разделе Releases.
+Из [исходников плагина](src/FacadePanels/) собирается версия 1.2.18. Для каждой цели сборки используйте библиотеки соответствующей версии AutoCAD.
+
+| AutoCAD | `AutoCADYear` | Платформа | Результат внутри `src/FacadePanels/bin/Release/` |
+| --- | --- | --- | --- |
+| 2020 | 2020 | .NET Framework 4.7 | `AutoCAD2020/net47/` |
+| 2021 | 2021 | .NET Framework 4.8 | `AutoCAD2021/net48/` |
+| 2022–2024 | 2022 | .NET Framework 4.8 | `AutoCAD2022/net48/` |
+| 2025 | 2025 (по умолчанию) | .NET 8 | `net8.0-windows/` |
+
+По таблице Autodesk SDK 2022 совместим с AutoCAD 2023 и 2024. Компиляция по соответствующим SDK проверена. Проверка запуска в старых версиях AutoCAD ещё предстоит. [Таблица совместимости Autodesk](https://help.autodesk.com/cloudhelp/2024/ENU/AutoCAD-Customization/files/GUID-A6C680F2-DE2E-418A-A182-E4884073338A.htm)
 
 1. Нажмите **Fork** на GitHub, если хотите вести свою копию проекта. Затем клонируйте свой форк или скачайте исходники через **Code → Download ZIP**.
-2. Установите [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0) для Windows x64. Для сборки также нужен полный Autodesk AutoCAD 2025 x64. Проект берёт библиотеки из папки установки AutoCAD.
-3. Откройте PowerShell в папке репозитория и выполните команду сборки.
+2. Установите [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0) для Windows x64. Для ссылок на библиотеки подойдёт папка установки AutoCAD или папка `inc` подходящего [ObjectARX SDK](https://aps.autodesk.com/developer/overview/objectarx-autocad-sdk). Для старых версий при сборке загружаются эталонные библиотеки .NET Framework из NuGet.
+3. Откройте PowerShell в папке репозитория. Команда без параметра версии собирает плагин для AutoCAD 2025.
 
    ```powershell
    dotnet build .\src\FacadePanels\FacadePanels.csproj -c Release
    ```
 
-   Если AutoCAD установлен в другую папку, укажите её явно.
+   Например, для AutoCAD 2022 с локальной папкой SDK используйте такую команду.
 
    ```powershell
-   dotnet build .\src\FacadePanels\FacadePanels.csproj -c Release '-p:AutoCADDirectory=D:\Autodesk\AutoCAD 2025'
+   dotnet build .\src\FacadePanels\FacadePanels.csproj -c Release -p:AutoCADYear=2022 '-p:AutoCADDirectory=D:\ObjectARX2022\inc'
    ```
 
-4. Файл `FacadePanels.dll` и копия `LICENSE` появятся в `src/FacadePanels/bin/Release/net8.0-windows/`. Откройте чертёж в AutoCAD, загрузите собранную DLL из доверенной папки командой `NETLOAD` и вызовите `FPRIBBON`. Если уже настроена автозагрузка другой версии MoonCAD, отключите её и перезапустите AutoCAD перед загрузкой тестовой сборки.
+4. Файл `FacadePanels.dll` и копия `LICENSE` появятся в папке из таблицы. Откройте чертёж в AutoCAD, загрузите собранную DLL из доверенной папки командой `NETLOAD` и вызовите `FPRIBBON`. Если уже настроена автозагрузка другой версии MoonCAD, отключите её и перезапустите AutoCAD перед загрузкой тестовой сборки.
 
 ### Лицензия и авторство
 

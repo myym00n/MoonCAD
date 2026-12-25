@@ -225,7 +225,7 @@ namespace FacadePanels
                     starts[i] = i == 0 ? firstX : past + spacing - Math.Min(0, left);
                     past = starts[i] + Math.Max(edges[i].Length, right);
                 }
-                var layout = new UnfoldLayout(firstX, starts[^1] + edges[^1].Length, low - padding, high + padding,
+                var layout = new UnfoldLayout(firstX, starts[starts.Length - 1] + edges[edges.Count - 1].Length, low - padding, high + padding,
                     lineY, depth, new List<UnfoldFace>(), Source: sourceId, WorldDatum: setup.Height, Spacing: spacing, Spaced: true);
                 var cloudParts = edges.Select(_ => new List<ObjectId>()).ToArray();
                 for (int i = 0; i < edges.Count; i++)
@@ -856,8 +856,8 @@ namespace FacadePanels
             var dict = (DBDictionary)tr.GetObject(db.NamedObjectsDictionaryId, OpenMode.ForRead);
             var auxiliary = ReadUnfoldAux(tr, dict);
             if (auxiliary == null) return;
-            var covered = ReadWorkingViews(tr, dict).Where(view => IsUnfoldVisible(tr, view.Preview))
-                .Select(view => view.Target).ToHashSet();
+            var covered = new HashSet<ObjectId>(ReadWorkingViews(tr, dict)
+                .Where(view => IsUnfoldVisible(tr, view.Preview)).Select(view => view.Target));
             foreach (var item in auxiliary.Views)
                 SetUnfoldVisible(tr, item.Copy, IsUnfoldVisible(tr, item.Source) && !covered.Contains(item.Copy));
         }
