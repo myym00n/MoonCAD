@@ -33,7 +33,9 @@ MoonCAD — плагин для AutoCAD под Windows x64. Он помогае�
 
 ### Тестовые сборки для AutoCAD 2020–2024
 
-Скачайте ZIP для своей версии AutoCAD со страницы [MoonCAD 1.2.18 Preview](https://github.com/myym00n/MoonCAD/releases/tag/v1.2.18-preview). Откройте чертёж в полном AutoCAD для Windows x64, запустите `NETLOAD` и укажите распакованный `FacadePanels.dll` из доверенной папки. Команда `FPRIBBON` открывает вкладку MoonCAD. Тестовые сборки загружаются вручную в каждом сеансе. Установщики выше предназначены для AutoCAD 2025.
+В релизе [MoonCAD 1.2.18 Preview](https://github.com/myym00n/MoonCAD/releases/tag/v1.2.18-preview) есть **нестабильные установщики** без цифровой подписи для полного AutoCAD **2020** и **2022** под Windows x64. Закройте AutoCAD, запустите EXE для своего года и нажмите **Установить**. При следующем запуске AutoCAD и открытии чертежа лента MoonCAD загрузится автоматически. Кнопка **Отключить** в том же EXE выключает автозагрузку для этого года.
+
+Там же доступны ZIP для AutoCAD 2020, 2021 и 2022–2024. Для ручной загрузки распакуйте нужный ZIP в доверенную папку. В AutoCAD вызовите `NETLOAD`, выберите `FacadePanels.dll` и введите `FPRIBBON`. В новом сеансе AutoCAD повторите `NETLOAD`.
 
 ## Сборка из исходников
 
@@ -63,6 +65,12 @@ MoonCAD — плагин для AutoCAD под Windows x64. Он помогае�
    ```
 
 4. Файл `FacadePanels.dll` и копия `LICENSE` появятся в папке из таблицы. Откройте чертёж в AutoCAD, загрузите собранную DLL из доверенной папки командой `NETLOAD` и вызовите `FPRIBBON`. Если уже настроена автозагрузка другой версии MoonCAD, отключите её и перезапустите AutoCAD перед загрузкой тестовой сборки.
+
+Чтобы собрать тестовый EXE, передайте DLL нужной версии в [скрипт сборки установщика](installer/Build-PreviewSetup.ps1) из PowerShell 7. Скрипт использует компилятор .NET Framework из Windows.
+
+```powershell
+.\installer\Build-PreviewSetup.ps1 -AutoCADYear 2022 -Payload .\src\FacadePanels\bin\Release\AutoCAD2022\net48\FacadePanels.dll
+```
 
 ### Лицензия и авторство
 

@@ -33,7 +33,9 @@ Run `.\Install.ps1 -Disable` with AutoCAD closed to remove the autoload registra
 
 ### Preview builds for AutoCAD 2020–2024
 
-Download the ZIP for your AutoCAD version from [MoonCAD 1.2.18 Preview](https://github.com/myym00n/MoonCAD/releases/tag/v1.2.18-preview). Open a drawing in full AutoCAD for Windows x64, run `NETLOAD`, and select the extracted `FacadePanels.dll` from a trusted folder. Run `FPRIBBON` to show the MoonCAD tab. Preview ZIPs use manual loading in each session. The installers above are for AutoCAD 2025.
+The [MoonCAD 1.2.18 preview release](https://github.com/myym00n/MoonCAD/releases/tag/v1.2.18-preview) has unsigned **unstable installers** for full AutoCAD **2020** and **2022** on Windows x64. Close AutoCAD, run the EXE for your year and click **Install**. Reopen AutoCAD and a drawing to load the MoonCAD ribbon automatically. **Disable** in the same installer turns off autoload for that year.
+
+The preview release also has ZIPs for AutoCAD 2020, 2021, and 2022–2024. For a manual load, extract the appropriate ZIP to a trusted folder, run `NETLOAD` and select `FacadePanels.dll`, then run `FPRIBBON`. Repeat `NETLOAD` in a new AutoCAD session.
 
 ## Build from source
 
@@ -63,6 +65,12 @@ Autodesk lists the 2022 managed SDK as compatible with AutoCAD 2023 and 2024. Th
    ```
 
 4. The output folder in the table contains `FacadePanels.dll` and a copy of `LICENSE`. In AutoCAD, open a drawing and use `NETLOAD` to select the built DLL from a trusted location, then run `FPRIBBON`. If another MoonCAD version loads automatically, disable its autoload and restart AutoCAD before loading the test build.
+
+To rebuild a preview EXE, open PowerShell 7 and pass the matching DLL to the [setup build script](installer/Build-PreviewSetup.ps1). The script uses the Windows .NET Framework compiler.
+
+```powershell
+.\installer\Build-PreviewSetup.ps1 -AutoCADYear 2022 -Payload .\src\FacadePanels\bin\Release\AutoCAD2022\net48\FacadePanels.dll
+```
 
 ### License and credit
 
